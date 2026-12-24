@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>산타 가수 톱 5</title>
+<meta name="description" content="산타 복장으로 노래하는 가수 다섯 팀을 5위부터 공개하는 순위 발표 쇼">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--ice:#bfe2ee;--floor:#eef9fc;--red:#cf1430;--night:#0d2f47;--blue:#1c5f86;--big:"Black Han Sans","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--night);font:400 17px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip;
+  background:linear-gradient(var(--ice),var(--floor) 640px)}
+.wrap{max-width:1180px;margin:auto;padding:24px max(4vw,16px) 48px}
+h1,h2,p,ol{margin:0;padding:0}
+h1,h2{font-family:var(--big);font-weight:400;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(1.7rem,4vw,2.5rem)}
+.stage{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0 36px;align-items:end;margin-top:18px}
+.rank{position:relative;text-align:center;font:400 clamp(300px,34vw,400px)/.8 var(--big);color:var(--night);padding-top:84px;height:430px;overflow:visible}
+.rank small{position:absolute;right:0;bottom:16px;font-size:64px;line-height:1;color:var(--red)}
+.hat{position:absolute;z-index:1;top:0;left:50%;width:230px;margin-left:-125px;transform:rotate(-7deg)}
+.drop .hat{animation:drop .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes drop{from{transform:translateY(-160px) rotate(14deg)}}
+.video{aspect-ratio:16/9;background:#071d2d;border:8px solid #fff;box-shadow:0 18px 0 -6px #0d2f4726}
+.video iframe{width:100%;height:100%;border:0;display:block}
+.video a{height:100%;display:grid;place-items:center;color:#fff;padding:20px;text-align:center}
+/* 방송 하단 자막 */
+.caption{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 32px;align-items:center;background:var(--night);color:#fff;margin-top:26px;padding:22px 28px}
+.caption h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}
+.caption .song{font-size:1.15rem;font-weight:700;color:#bfe2ee}
+.views{text-align:right}
+.views b{display:block;font:400 clamp(1.6rem,3.2vw,2.2rem)/1.15 var(--big)}
+.mc{grid-column:1/-1;border-top:1px solid #ffffff40;padding-top:12px}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:22px 0 52px}
+button{font:inherit;color:inherit;cursor:pointer}
+#next{min-height:56px;padding:8px 30px;border:0;border-radius:28px;background:var(--red);color:#fff;font:400 1.35rem/1.2 var(--big)}
+#next:hover{background:#a80d24}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+a{color:var(--blue)}
+.board h2{font-size:1.6rem;margin-bottom:10px}
+.board ol{list-style:none}
+.board button,.board .hidden{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;min-height:60px;padding:8px 14px;text-align:left;border:0;background:none;border-bottom:2px solid #0d2f4724}
+.board .n{font:400 1.9rem/1 var(--big);color:var(--red)}
+.board button:hover{background:#ffffff80}
+.board [aria-current=true]{background:#fff}
+.board .hidden{color:#466a80}
+.board span b{display:block;line-height:1.35}
+.note{margin-top:28px;font-size:.9rem;color:#335a71;max-width:75ch}
+@media(max-width:820px){
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .rank{font-size:190px;height:225px;padding-top:52px;width:200px;margin:auto}
+  .rank small{right:0;bottom:14px;font-size:42px}
+  .hat{width:120px;margin-left:-66px}
+  .caption{grid-template-columns:minmax(0,1fr);padding:18px}
+  .views{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.drop .hat{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>산타 가수 톱 5</h1>
+  <main>
+    <div class="stage">
+      <div class="rank" id="rank">
+        <svg class="hat" viewBox="0 0 230 150" aria-hidden="true">
+          <path d="M34 112C44 48 92 8 142 14c40 5 62 34 66 70-16-16-32-20-46-14 14 14 22 28 24 44Z" fill="#cf1430"/>
+          <path d="M162 70c14-6 30-2 46 14-4-36-26-65-66-70 26 14 36 34 20 56Z" fill="#970c21"/>
+          <circle cx="207" cy="92" r="19" fill="#fff"/><path d="M190 100a19 19 0 0 0 35-2 24 24 0 0 1-35 2Z" fill="#a9cfde"/>
+          <path d="M22 108c8-12 20-10 28-7 10-9 22-8 30-1 10-9 24-8 32 0 10-8 24-7 31 1 10-7 22-5 28 3 14-3 25 6 24 18s-12 19-24 16c-8 9-22 9-30 2-9 8-23 8-31 0-9 8-23 8-32 0-9 7-22 6-29-2-13 5-26-1-30-11-2-8-1-14 3-19Z" fill="#fff"/>
+          <path d="M20 128c6 9 18 14 29 10 7 8 20 9 29 2 9 8 23 8 32 0 8 8 22 8 31 0 8 7 22 7 30-2 11 3 21-3 24-13-8 6-18 7-27 3-9 7-20 7-28 1-9 7-22 7-31 0-9 7-21 7-30 0-9 6-20 6-28-1-11 5-23 5-31 0Z" fill="#a9cfde"/>
+        </svg>
+        <span id="num"></span><small>위</small>
+      </div>
+      <div class="video" id="video"></div>
+    </div>
+    <section class="caption" id="caption" aria-live="polite">
+      <div><h2 id="artist"></h2><p class="song" id="song"></p></div>
+      <p class="views">YouTube 조회수<b id="views"></b></p>
+      <p class="mc" id="mc"></p>
+    </section>
+    <div class="go"><button id="next" type="button"></button><a id="yt" target="_blank" rel="noopener">YouTube에서 보기</a></div>
+    <section class="board"><h2>오늘의 순위</h2><ol id="board"></ol></section>
+  </main>
+  <p class="note">방송사 공식 차트가 아닙니다. 산타 복장이 나오는 영상 5편을 골라 2026년 12월 24일 YouTube 조회수 순으로 매겼습니다. 영상의 저작권은 각 권리자에게 있습니다.</p>
+</div>
+<script>
+// 일부 영상은 127.0.0.1 주소에서 재생이 막히므로 localhost로 옮긴다
+if(location.hostname==="127.0.0.1")location.hostname="localhost";
+{
+// 5위부터 1위 순서. 조회수는 2026-12-24 확인.
+const SHOW=[
+ {rank:5,id:"9CkuSa0qauo",artist:"세븐틴",song:"붐붐 (SANTA Ver.)",year:2016,views:6973081,mc:"5위부터 만나보시죠! 멤버들이 빨간 산타복을 맞춰 입고 칼군무를 선보입니다. 산타가 이렇게 춤을 잘 춰도 되나요?"},
+ {rank:4,id:"KrM6qosTwp8",artist:"레드벨벳 X 에스파",song:"Beautiful Christmas",year:2023,views:8620292,mc:"4위입니다! 두 그룹이 산타 의상으로 한 무대에 섰습니다. 트리와 조명까지 더해진 화려한 연말 무대!"},
+ {rank:3,id:"qCPFK61Yu3M",artist:"크레용팝",song:"꾸리스마스",year:2013,views:15017173,mc:"3위! 산타풍 빨간 상의에 초록 치마, 그리고 헬멧! 크레용팝다운 유쾌한 크리스마스입니다."},
+ {rank:2,id:"57n4dZAPxNY",artist:"스트레이 키즈",song:"Christmas EveL",year:2021,views:204219646,mc:"2위는 단숨에 2억 회를 넘깁니다! 산타 모자를 쓴 여덟 멤버의 장난기 가득한 크리스마스 소동!"},
+ {rank:1,id:"aAkMkVFwAoo",artist:"머라이어 캐리",song:"All I Want for Christmas Is You",year:2019,views:1066835075,mc:"대망의 1위! 흰 털 장식의 빨간 산타풍 의상으로 돌아온 캐럴의 여왕, 머라이어 캐리입니다! 모두 따뜻한 크리스마스 보내세요!"}];
+const $=id=>document.getElementById(id);
+const count=v=>{const m=Math.floor(v/1e4),e=Math.floor(m/1e4);return (e?`${e}억 `:"")+`${(m%1e4).toLocaleString("ko-KR")}만 회`};
+let open=0,now=0; // open: 공개된 마지막 순번, now: 보고 있는 순번
+function show(i){
+  now=i;open=Math.max(open,i);
+  const s=SHOW[i],link=`https://www.youtube.com/watch?v=${s.id}`;
+  $("num").textContent=s.rank;$("artist").textContent=s.artist;$("song").textContent=`${s.song}, ${s.year}년`;
+  $("views").textContent=count(s.views);$("mc").textContent=s.mc;$("yt").href=link;
+  // 파일을 직접 열면 YouTube 플레이어가 막히므로 링크로 대체
+  $("video").innerHTML=location.protocol==="file:"?`<a href="${link}">start.bat으로 열면 여기서 영상이 재생됩니다. YouTube에서 보기</a>`
+    :`<iframe src="https://www.youtube-nocookie.com/embed/${s.id}?rel=0" title="${s.artist} ${s.song}" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  $("rank").classList.remove("drop");void $("rank").offsetWidth;$("rank").classList.add("drop");
+  $("next").textContent=open<4?`${SHOW[open+1].rank}위 공개하기`:"5위부터 다시 보기";
+  $("board").innerHTML=SHOW.map((x,k)=>k<=open
+    ?`<li><button type="button" data-k="${k}" aria-current="${k===i}"><span class="n">${x.rank}</span><span><b>${x.artist}</b>${x.song}</span><span>${count(x.views)}</span></button></li>`
+    :`<li class="hidden"><span class="n">${x.rank}</span><span>아직 공개하지 않았습니다</span></li>`).reverse().join("");
+}
+$("next").onclick=()=>{
+  if(open<4)show(open+1);else{open=0;show(0)}
+  scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+};
+$("board").onclick=e=>{const b=e.target.closest("button");if(b){show(+b.dataset.k);scrollTo({top:0})}};
+show(0);
+}
+</script>
+</body>
+</html>
