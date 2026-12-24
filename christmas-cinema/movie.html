@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영화 상세 | 크리스마스 영화관</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Song+Myung&display=swap">
+<link rel="stylesheet" href="/paper.css">
+<style>
+.ranks a{min-width:26px}
+.back{display:block;width:max-content;margin:14px auto 18px;color:var(--ink-2)}
+.hero{max-width:calc(1120px + 2*var(--gut));margin:auto;padding:0 var(--gut) 30px}
+/* 펼친 스케치북: 왼쪽에 포스터, 오른쪽에 소개와 예매 */
+.book-open{position:relative;display:grid;grid-template-columns:1fr 1fr;perspective:2200px;filter:drop-shadow(0 28px 28px #5a4a3338)}
+.book-open>div{background:#fbf8f0;padding:44px 46px}
+.stage{display:grid;place-items:center;border-radius:16px 0 0 16px;background:linear-gradient(90deg,#fbf8f0 86%,#e4dccb)!important;box-shadow:inset 3px 0 0 #e9e2d2,inset 5px 0 0 #fbf8f0,inset 7px 0 0 #e9e2d2;transform-origin:right;animation:open 1.1s cubic-bezier(.3,.7,.2,1) both}
+@keyframes open{from{transform:rotateY(82deg)}}
+.notes{border-radius:0 16px 16px 0;background:linear-gradient(270deg,#fbf8f0 88%,#e2d9c7)!important;box-shadow:inset -3px 0 0 #e9e2d2,inset -5px 0 0 #fbf8f0,inset -7px 0 0 #e9e2d2}
+.poster{width:min(100%,360px);padding:10px;background:#fffdf7;box-shadow:0 10px 26px #5a4a3347;transform:rotate(-1.4deg)}
+.poster img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover}
+.rankline{color:var(--clay)}
+.rankline b{display:inline-block;margin-right:12px;padding:4px 8px 3px;border:2px solid var(--berry);border-radius:4px;color:var(--berry);font:400 1.1rem/1.2 var(--display);transform:rotate(-4deg)}
+.hero h1{font-size:clamp(2rem,3.7vw,3.1rem);margin:14px 0 4px}
+.original{color:var(--ink-2)}
+.facts{display:flex;flex-wrap:wrap;gap:0 18px;margin:14px 0;padding:10px 0;border-block:1px solid var(--line);color:var(--ink-2);font-size:.95rem}
+.plot{font-size:.98rem}
+.book{margin-top:24px}
+.book h2{font-size:1.45rem;text-align:left;margin-bottom:12px}
+.tickets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tickets .pill{padding-inline:4px;font-size:.92rem;white-space:nowrap}
+.book p{margin-top:12px;color:var(--ink-2);font-size:.88rem}
+.more{max-width:calc(1000px + 2*var(--gut));margin:auto;padding:60px var(--gut) 0;display:grid;gap:80px}
+.more h2{margin-bottom:26px}
+.film{position:relative;aspect-ratio:16/9;background:var(--sheet);border:12px solid #fffdf7;box-shadow:0 18px 40px #5a4a3340}
+.film img,.film iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.film img{filter:sepia(.2) saturate(.88)}
+.film button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
+.cast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px;text-align:center}
+.cast img,.cast .none{width:112px;height:112px;margin:0 auto 10px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:#ddd4c2;display:block;border:4px solid #fffdf7;box-shadow:0 5px 14px #5a4a3338;filter:sepia(.18) saturate(.9)}
+.cast strong{display:block;font:400 1.15rem/1.35 var(--display)}
+.cast span{color:var(--ink-2);font-size:.88rem;line-height:1.5;display:block}
+.state{min-height:50vh;padding:90px var(--gut);text-align:center}
+@media(max-width:860px){
+  .ranks{gap:0;justify-content:space-between}
+  .book-open{grid-template-columns:minmax(0,1fr)}
+  .book-open>div{padding:26px 22px}
+  .stage{border-radius:14px 14px 0 0;background:linear-gradient(#fbf8f0 88%,#e4dccb)!important;box-shadow:none;transform-origin:bottom}
+  @keyframes open{from{transform:rotateX(-70deg)}}
+  .notes{border-radius:0 0 14px 14px;background:linear-gradient(0deg,#fbf8f0 94%,#e2d9c7)!important;box-shadow:none}
+  .poster{width:min(56vw,230px);padding:7px}
+  .tickets{grid-template-columns:minmax(0,1fr)}.tickets .pill{font-size:1rem}
+  .cast{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .film{border-width:7px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">크리스마스 영화관</a>
+  <nav class="tabs ranks" id="ranks" aria-label="예매 순위"></nav>
+</header>
+<main>
+  <p class="state" id="state" role="status">영화 정보를 불러오고 있습니다</p>
+  <div id="page" hidden>
+    <section class="hero">
+      <a class="back" href="/#booking">예매 순위로 돌아가기</a>
+      <div class="book-open">
+        <div class="stage" id="stage"></div>
+        <div class="notes">
+          <p class="rankline"><b id="rank"></b><span id="rate"></span></p>
+          <h1 id="title"></h1>
+          <p class="original" id="original"></p>
+          <ul class="facts" id="facts"></ul>
+          <p class="plot" id="plot"></p>
+          <div class="book">
+            <h2>예매하기</h2>
+            <div class="tickets" id="tickets"></div>
+            <p>영화관 공식 사이트가 새 창으로 열립니다. 그곳에서 영화와 상영 시간을 골라 주세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="more">
+      <section id="trailer" hidden><h2>예고편</h2><div class="film" id="film"></div></section>
+      <section id="people" hidden><h2>출연</h2><ul class="cast" id="cast"></ul></section>
+    </div>
+  </div>
+</main>
+<footer class="ending">
+  <p>예매율은 영화진흥위원회 KOBIS, 영화 정보와 이미지는 TMDB에서 제공합니다.<br><span lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</span></p>
+</footer>
+<script>
+{
+// 예매 버튼이 여는 영화관 공식 사이트. 주소가 바뀌면 여기만 고치면 된다
+const THEATERS=[["CGV","https://cgv.co.kr/cnm/movieBook"],["롯데시네마","https://www.lottecinema.co.kr/NLCHS/Ticketing"],["메가박스","https://www.megabox.co.kr/booking"]];
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const get=async path=>{
+  let r;
+  try{r=await fetch(path)}catch{throw Error("서버에 연결하지 못했습니다. start.bat이 실행 중인지 확인해 주세요.")}
+  const d=await r.json();
+  if(!r.ok)throw Error(d.error);
+  return d;
+};
+const code=new URLSearchParams(location.search).get("code")||"";
+const day=s=>{const [y,m,d]=s.split("-").map(Number);return `${y}년 ${m}월 ${d}일`};
+
+const poster=m=>el("div",{className:"poster"},el("img",{src:m.poster,alt:`${m.title} 포스터`}));
+function show(m){
+  document.title=`${m.title} | 크리스마스 영화관`;
+  $("rank").textContent=`${m.rank}위`;
+  $("rate").textContent=`예매율 ${m.rate.toFixed(1)}%, ${m.booked.toLocaleString("ko-KR")}명 예매`;
+  $("title").textContent=m.title;
+  $("original").textContent=m.original||"";
+  const grade=m.grade&&(/^\d+$/.test(m.grade)?`${m.grade}세 이상`:m.grade==="ALL"?"전체 관람가":m.grade);
+  $("facts").replaceChildren(...[m.open&&`${day(m.open)} 개봉`,m.runtime&&`${m.runtime}분`,grade,m.genres?.join(", "),m.directors?.length&&`감독 ${m.directors.join(", ")}`,m.rating&&`평점 ${m.rating.toFixed(1)}`]
+    .filter(Boolean).map(t=>el("li",{textContent:t})));
+  $("plot").textContent=m.overview||"등록된 한국어 줄거리가 없습니다.";
+  $("tickets").replaceChildren(...THEATERS.map(([name,href])=>el("a",{className:"ticket pill",href,target:"_blank",rel:"noopener",textContent:`${name}에서 예매`})));
+  if(m.poster)$("stage").append(poster(m));
+  if(m.trailer){
+    const play=el("button",{type:"button",className:"pill",textContent:"예고편 재생",onclick:()=>{
+      const f=el("iframe",{src:`https://www.youtube-nocookie.com/embed/${encodeURIComponent(m.trailer)}?autoplay=1&rel=0`,title:`${m.title} 예고편`,allow:"autoplay; encrypted-media; picture-in-picture; fullscreen",allowFullscreen:true,referrerPolicy:"strict-origin-when-cross-origin"});
+      $("film").replaceChildren(f);f.focus();
+    }});
+    $("film").append(...(m.backdrop?[el("img",{src:m.backdrop,alt:"",loading:"lazy"})]:[]),play);
+    $("trailer").hidden=false;
+  }
+  if(m.cast?.length){
+    $("cast").replaceChildren(...m.cast.map(c=>el("li",{},c.photo?el("img",{src:c.photo,alt:"",loading:"lazy"}):el("div",{className:"none"}),el("div",{},el("strong",{textContent:c.name}),el("span",{textContent:c.role})))));
+    $("people").hidden=false;
+  }
+  $("state").hidden=true;$("page").hidden=false;
+}
+get(`/api/movie?code=${encodeURIComponent(code)}`).then(show).catch(e=>$("state").replaceChildren(e.message,el("br"),el("a",{href:"/#booking",textContent:"예매 순위로 돌아가기"})));
+// 위쪽 탭: 다른 순위 영화로 바로 이동
+get("/api/booking").then(d=>$("ranks").replaceChildren(...d.movies.filter(m=>m.code).map(m=>{
+  const a=el("a",{href:`/movie?code=${m.code}`,textContent:m.rank,title:m.title,ariaLabel:`${m.rank}위 ${m.title}`});
+  if(m.code===code)a.setAttribute("aria-current","page");
+  return a;
+}))).catch(()=>{});
+}
+</script>
+</body>
+</html>

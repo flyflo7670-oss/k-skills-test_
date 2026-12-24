@@ -1,0 +1,40 @@
+/* 두 페이지가 함께 쓰는 스케치북 스타일: 미색 종이, 수채 물감, 명조 글씨, 가는 줄 */
+@view-transition{navigation:auto}
+:root{color-scheme:light;--paper:#ece7dc;--sheet:#f8f4ea;--ink:#2b2721;--ink-2:#665d50;--line:#2b272133;--clay:#87552b;--berry:#a8432f;--blue:#8199cb;
+  --display:"Song Myung","Nanum Myeongjo","Batang",serif;--body:"Gowun Batang","Nanum Myeongjo","Batang",serif;--gut:max(5vw,18px);--wide:1000px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:linear-gradient(#f3efe4,var(--paper) 60%,#e9e3d6) fixed var(--paper)}
+main{overflow-x:clip}
+body{margin:0;color:var(--ink);font:400 16px/1.8 var(--body);word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none;background-repeat:no-repeat;mix-blend-mode:multiply}
+body::before{top:0;left:0;width:min(30vw,420px);height:100vh;opacity:.55;background-image:url(/art/fir.svg),url(/art/wash.svg);background-size:84% auto,150% auto;background-position:-14px 34px,left -170px top 20px}
+body::after{bottom:0;right:0;width:min(30vw,420px);height:100vh;opacity:.5;background-image:url(/art/holly.svg),url(/art/wash.svg);background-size:58% auto,150% auto;background-position:right -10px bottom -16px,right -190px top 20px}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(1.9rem,3.6vw,2.7rem);text-align:center}
+button,select{font:inherit;color:inherit}
+a{color:var(--clay);text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--clay);outline-offset:4px}
+[hidden]{display:none!important}
+
+.top{position:sticky;z-index:20;top:0;padding:16px var(--gut) 22px;text-align:center;background:linear-gradient(#f2eee3 70%,#f2eee300)}
+.brand{display:inline-block;margin:0;font:400 2rem/1.2 var(--display);color:var(--ink);text-decoration:none}
+.tabs{display:flex;justify-content:center;gap:4px 26px;margin-top:4px}
+.tabs a{padding:5px 2px;color:var(--ink-2);text-decoration:none;font-size:.98rem;line-height:1.5;border-bottom:1px solid transparent;transition:color .2s}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current]{color:var(--clay);border-color:var(--clay)}
+
+.pill{display:inline-grid;place-items:center;min-height:48px;padding:8px 26px;border:1px solid var(--ink);border-radius:24px;background:var(--ink);color:var(--sheet);text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s}
+.pill:hover{background:var(--clay);border-color:var(--clay)}
+.pill.soft{background:#fffcf480;color:var(--ink);border-color:#2b27214d}
+.pill.soft:hover{background:#fffcf4;border-color:var(--clay)}
+
+.ending{padding:70px var(--gut) 56px;text-align:center;color:var(--ink-2);font-size:.88rem}
+.ending::before{content:"";display:block;width:min(400px,80%);aspect-ratio:460/84;margin:0 auto 34px;background:url(/art/brush.svg) center/contain no-repeat;mix-blend-mode:multiply}
+.ending p{max-width:760px;margin:auto}
+
+@media(max-width:700px){
+  .top{padding:10px var(--gut) 16px}.brand{font-size:1.6rem}.tabs{gap:0 18px}.tabs a{font-size:.92rem}
+  body::before,body::after{width:46vw;opacity:.32}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}@view-transition{navigation:none}}
